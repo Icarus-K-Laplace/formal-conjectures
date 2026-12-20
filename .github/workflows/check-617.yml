@@ -1,0 +1,23 @@
+name: Check 617 at PR head
+on:
+  push:
+    branches: [verify-617-r12]
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 31c89fe2d8e9712ba8b01e4fbad161a6d7e84993
+          persist-credentials: false
+      - run: |
+          set -eu
+          git rev-parse HEAD
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake --version
+          lake exe cache get
+          lake --wfail build FormalConjectures.ErdosProblems.617
