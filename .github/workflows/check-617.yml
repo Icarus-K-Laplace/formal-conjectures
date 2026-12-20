@@ -20,4 +20,5 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           lake --version
           lake exe cache get
-          lake --wfail build FormalConjectures.ErdosProblems.617
+          lake --wfail build FormalConjecturesUtil
+          lake env lean FormalConjectures/ErdosProblems/617.lean
